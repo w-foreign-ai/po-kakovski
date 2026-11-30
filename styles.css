@@ -1,0 +1,710 @@
+/* Фирменная палитра настольной игры «ПО-КАКОВСКИ?!» */
+:root {
+  --bg-blue: #003C96;
+  --bg-blue-deep: #002466;
+  --bg-blue-bright: #004EB5;
+  --ink: #0C1E3E;
+  --white: #FFFFFF;
+
+  --yellow: #FFD829;
+  --yellow-dark: #D9A400;
+  --orange: #FF7E1A;
+  --orange-dark: #CC4E00;
+  --red: #FF2E3B;
+  --red-dark: #B50E1E;
+  --cyan: #2CCBFF;
+  --cyan-dark: #008EC4;
+  --pink: #FF369B;
+  --pink-dark: #B80E66;
+
+  --outline: 3.5px solid var(--ink);
+  --shadow-sticker: 0 6px 0 var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 50% 34%, var(--bg-blue-bright) 0%, var(--bg-blue) 52%, var(--bg-blue-deep) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  user-select: none;
+}
+
+/* Декоративный фон с игровыми символами */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-badge,
+.bg-star {
+  position: absolute;
+  font-family: 'DynaPuff', 'Rubik', sans-serif;
+  font-weight: 700;
+  opacity: 0.1;
+  color: var(--white);
+}
+
+.bg-badge--1 {
+  font-size: clamp(70px, 14vw, 130px);
+  top: 12%;
+  left: 6%;
+  transform: rotate(-16deg);
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.bg-badge--2 {
+  font-size: clamp(70px, 14vw, 130px);
+  top: 18%;
+  right: 7%;
+  transform: rotate(14deg);
+  animation: floatSlow 8.5s ease-in-out infinite reverse;
+}
+
+.bg-badge--3 {
+  font-size: clamp(64px, 12vw, 110px);
+  bottom: 18%;
+  left: 8%;
+  transform: rotate(10deg);
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.bg-star {
+  color: var(--white);
+  opacity: 0.35;
+}
+
+.bg-star--1 { top: 28%; left: 16%; font-size: 22px; animation: twinkle 3.2s ease-in-out infinite; }
+.bg-star--2 { top: 22%; right: 18%; font-size: 26px; animation: twinkle 4s ease-in-out infinite 0.7s; }
+.bg-star--3 { bottom: 26%; right: 14%; font-size: 24px; animation: twinkle 3.6s ease-in-out infinite 1.2s; }
+.bg-star--4 { bottom: 32%; left: 14%; font-size: 18px; animation: twinkle 4.4s ease-in-out infinite 0.3s; }
+
+/* Верхняя панель */
+.topbar {
+  width: 100%;
+  max-width: 728px;
+  padding: max(14px, env(safe-area-inset-top)) 20px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.icon-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 19px;
+  border: 4px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--yellow);
+}
+
+.icon-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.icon-btn__symbol {
+  font-family: 'Russo One', sans-serif;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.icon-btn__svg {
+  width: 30px;
+  height: 30px;
+}
+
+.icon-sound-off {
+  display: none;
+}
+
+.icon-btn.is-muted {
+  background: #DCE8F8;
+  color: #4A648C;
+}
+
+.icon-btn.is-muted .icon-sound-on {
+  display: none;
+}
+
+.icon-btn.is-muted .icon-sound-off {
+  display: block;
+}
+
+/* Центральная сцена — слегка приподнята вверх */
+.stage {
+  flex: 1;
+  width: 100%;
+  max-width: 728px;
+  padding: 0 20px 5.5vh;
+  margin-top: -14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vh, 22px);
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  width: min(74vw, 336px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 0 rgba(12, 30, 62, 0.45));
+}
+
+/* Главная 3D-кнопка таймера (padding-bottom компенсирует 16px жёсткой тени для точного центрирования .hint) */
+.timer-zone {
+  position: relative;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Постоянная мягкая падающая тень на фон — не двигается и не рябит при нажатии */
+.timer-zone::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: min(82vw, 44dvh, 420px);
+  aspect-ratio: 1 / 1;
+  border-radius: 20%;
+  box-shadow: 0 24px 44px rgba(0, 20, 56, 0.48);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.timer {
+  position: relative;
+  z-index: 1;
+  width: min(82vw, 44dvh, 420px);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border-radius: 20%;
+  border: 7px solid var(--ink);
+  /* Корпус кнопки задаёт верхнюю фаску и нижнюю 3D-грань (всегда оранжевая) */
+  background: linear-gradient(180deg, #FFE08A 0%, #D95700 35%, #AC3A00 100%);
+  box-shadow:
+    0 5px 0 var(--ink),
+    0 11px 0 var(--ink),
+    0 16px 0 var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.3s ease;
+}
+
+.timer:active {
+  transform: translateY(10px);
+  box-shadow:
+    0 2px 0 var(--ink),
+    0 4px 0 var(--ink),
+    0 6px 0 var(--ink);
+}
+
+/* Верхняя рабочая плоскость кнопки (строго внутри граней) */
+.timer__face {
+  position: absolute;
+  top: 2%;
+  left: 2.2%;
+  right: 2.2%;
+  bottom: 4.2%;
+  border-radius: 17.5%;
+  background: linear-gradient(180deg, #FFB62E 0%, #FF7E1A 55%, #E85900 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background 0.3s ease, bottom 0.12s ease;
+}
+
+.timer:active .timer__face {
+  bottom: 2.4%;
+}
+
+.timer__shine {
+  position: absolute;
+  top: 9%;
+  left: 19%;
+  right: 19%;
+  height: 16%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* SVG-кольцо прогресса строго по краю и скруглениям плоскости кнопки */
+.timer__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.timer__progress {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+.timer__num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DynaPuff', 'Rubik', sans-serif;
+  font-weight: 700;
+  font-size: clamp(110px, min(36vw, 22dvh), 218px);
+  line-height: 0.95;
+  color: var(--white);
+  -webkit-text-stroke: 14px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 12px 0 var(--ink);
+  transition: transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+/* Фиксированная ячейка под каждый разряд, чтобы цифры не дёргались по горизонтали */
+.timer__digit {
+  display: inline-block;
+  width: 0.62em;
+  text-align: center;
+}
+
+.timer__num.is-pop {
+  transform: scale(1.08);
+}
+
+/* Состояние: последние 10 секунд — красная кнопка */
+.timer.is-urgent {
+  background: linear-gradient(180deg, #FFA1A8 0%, #B80818 35%, #8F0010 100%);
+}
+
+.timer.is-urgent .timer__face {
+  background: linear-gradient(180deg, #FF5A64 0%, #FF2433 55%, #CE0E1E 100%);
+}
+
+/* Состояние: время вышло */
+.timer.is-zero {
+  background: linear-gradient(180deg, #FFA6D5 0%, #B80A62 35%, #8A0047 100%);
+  animation: shake 0.55s ease;
+}
+
+.timer.is-zero .timer__face {
+  background: linear-gradient(180deg, #FF4FAE 0%, #FF238F 55%, #C70E6A 100%);
+}
+
+/* Подсказка */
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(16px, 4.2vw, 22px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 3px 0 rgba(12, 30, 62, 0.6);
+  min-height: 28px;
+}
+
+/* Кнопка Сброс — всегда видна */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.ctrl-btn {
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 12px 30px;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.ctrl-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.ctrl-btn--reset {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* Панель магазинов — сразу под кнопкой сброса */
+.shopwrap {
+  width: 100%;
+  max-width: 728px;
+  margin-top: 4px;
+  padding: 0 4px max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.more {
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 11px 25px;
+  font-family: 'Russo One', 'Rubik', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.more:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.more__arrow {
+  display: inline-block;
+  font-size: 16px;
+  animation: bounce 1.5s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.shopwrap.is-open .more__arrow {
+  animation: none;
+  transform: rotate(180deg);
+}
+
+.shops {
+  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+}
+
+.shopwrap.is-open .shops {
+  max-height: 170px;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+.shops__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.shop {
+  flex: 1;
+  max-width: 185px;
+  text-align: center;
+  text-decoration: none;
+  font-family: 'Russo One', sans-serif;
+  font-size: 22px;
+  padding: 13px 16px;
+  border-radius: 22px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.shop:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.shop--wb {
+  background: linear-gradient(180deg, #A33BFF 0%, #CB11AB 60%, #FF2D9B 100%);
+  color: var(--white);
+}
+
+.shop--ozon {
+  background: linear-gradient(180deg, #35A2FF 0%, #005BFF 65%, #0042C8 100%);
+  color: var(--white);
+}
+
+.shop--ym {
+  background: linear-gradient(180deg, #FFE45C 0%, #FFCC00 65%, #F0B400 100%);
+  color: var(--ink);
+}
+
+.socials {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.06em;
+}
+
+/* Модальное окно правил */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 22, 54, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.modal__card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  background: var(--white);
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 36px;
+  box-shadow: 0 12px 0 var(--ink), 0 24px 48px rgba(0, 0, 0, 0.45);
+  padding: 32px 26px 26px;
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.modal__title {
+  margin: 0 0 8px;
+  font-family: 'Russo One', sans-serif;
+  font-size: 34px;
+  color: var(--bg-blue);
+}
+
+.modal__lead {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #355078;
+}
+
+.steps {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 16px;
+  border-radius: 20px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.step--yellow { background: #FFF2A6; }
+.step--orange { background: #FFD1A3; }
+.step--cyan { background: #BCEFFF; }
+
+.step__num {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Russo One', sans-serif;
+  font-size: 20px;
+}
+
+.modal__banner {
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  padding: 11px 14px;
+  text-align: center;
+  font-family: 'Russo One', sans-serif;
+  font-size: 16px;
+  color: var(--red-dark);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.modal__tip {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: #546E94;
+  text-align: center;
+}
+
+.modal__tip kbd {
+  background: #EDF3FC;
+  border: 2px solid #9CB4D8;
+  border-radius: 7px;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Анимации */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(-14deg); }
+  50% { transform: translateY(-14px) rotate(-8deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.9); }
+  50% { opacity: 0.55; transform: scale(1.2); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-10px) rotate(-2deg); }
+  30% { transform: translateX(10px) rotate(2deg); }
+  45% { transform: translateX(-8px) rotate(-1.5deg); }
+  60% { transform: translateX(8px) rotate(1.5deg); }
+  75% { transform: translateX(-4px); }
+}
+
+/* Мобилка: белые кнопки по углам, логотип заезжает между ними */
+@media (max-width: 600px) {
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    padding: max(12px, env(safe-area-inset-top)) 14px 0;
+    pointer-events: none;
+  }
+
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    border-width: 3.5px;
+    pointer-events: auto;
+  }
+
+  .icon-btn__symbol {
+    font-size: 24px;
+  }
+
+  .icon-btn__svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .stage {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: 2vh;
+    margin-top: 0;
+  }
+
+  .logo {
+    width: min(calc(100vw - 144px), 240px);
+  }
+}
+
+/* Адаптив для невысоких экранов */
+@media (max-height: 760px) {
+  .logo {
+    width: min(56vw, 240px);
+  }
+  .timer,
+  .timer-zone::before {
+    width: min(68vw, 40dvh, 320px);
+  }
+  .timer__num {
+    font-size: clamp(92px, min(28vw, 19dvh), 164px);
+    -webkit-text-stroke: 11px var(--ink);
+  }
+}

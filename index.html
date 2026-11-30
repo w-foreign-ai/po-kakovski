@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#004D9F">
+  <title>ПО-КАКОВСКИ?! — таймер для игры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&family=Rubik:wght@600;700;800;900&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Декоративный фон в стиле коробки -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-badge bg-badge--1">?</span>
+    <span class="bg-badge bg-badge--2">!</span>
+    <span class="bg-badge bg-badge--3">?!</span>
+    <span class="bg-star bg-star--1">✦</span>
+    <span class="bg-star bg-star--2">✦</span>
+    <span class="bg-star bg-star--3">✦</span>
+    <span class="bg-star bg-star--4">✦</span>
+  </div>
+
+  <!-- Верхняя панель инструментов -->
+  <header class="topbar">
+    <button type="button" class="icon-btn" id="rulesBtn" aria-label="Как играть" title="Как играть">
+      <span class="icon-btn__symbol">?</span>
+    </button>
+
+    <button type="button" class="icon-btn" id="soundBtn" aria-label="Включить или выключить звук" aria-pressed="true" title="Звук">
+      <svg class="icon-btn__svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-btn__svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Основной экран таймера -->
+  <main class="stage">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="ПО-КАКОВСКИ?!" width="260" height="110">
+    </div>
+
+    <div class="timer-zone">
+      <button type="button" class="timer" id="timer" aria-label="Запустить таймер">
+        <span class="timer__face">
+          <svg class="timer__ring" viewBox="0 0 278 272" preserveAspectRatio="none" aria-hidden="true">
+            <path class="timer__progress" id="progressRect" d="M 139 10 H 229 A 39 39 0 0 1 268 49 V 223 A 39 39 0 0 1 229 262 H 49 A 39 39 0 0 1 10 223 V 49 A 39 39 0 0 1 49 10 H 139 Z"></path>
+          </svg>
+          <span class="timer__shine" aria-hidden="true"></span>
+          <span class="timer__num" id="num"><span class="timer__digit">6</span><span class="timer__digit">0</span></span>
+        </span>
+      </button>
+    </div>
+
+    <p class="hint" id="hint">Жми кнопку, чтобы запустить обратный отсчёт!</p>
+
+    <!-- Кнопка сброса -->
+    <div class="controls" id="controls">
+      <button type="button" class="ctrl-btn ctrl-btn--reset" id="resetBtn">Сброс</button>
+    </div>
+
+    <!-- Панель магазинов привязана под кнопкой сброса -->
+    <footer class="shopwrap" id="shopwrap">
+      <button type="button" class="more" id="moreBtn" aria-expanded="false" aria-controls="shops">
+        <span class="more__text">Ещё больше наших игр</span>
+        <span class="more__arrow" aria-hidden="true">▼</span>
+      </button>
+      <div class="shops" id="shops">
+        <div class="shops__inner">
+          <a class="shop shop--wb" href="https://www.wildberries.ru/seller/104300" target="_blank" rel="noopener noreferrer">WB</a>
+          <a class="shop shop--ozon" href="https://www.ozon.ru/seller/marchan/" target="_blank" rel="noopener noreferrer">OZON</a>
+          <a class="shop shop--ym" href="https://market.yandex.ru/business--marchan/36259570?clid=703&generalContext=t%3DshopInShop%3Bi%3D1%3Bbi%3D36259570%3B&rs=eJwzEv7EKMDBKLDwEKsEg0bPUVaNjUdZATqrBgM%2C&searchContext=sins_ctx" target="_blank" rel="noopener noreferrer">ЯМ</a>
+        </div>
+        <div class="socials">@mar4angames • МАРЧАН</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Модальное окно с краткими правилами с коробки -->
+  <div class="modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+    <div class="modal__backdrop" id="rulesBackdrop"></div>
+    <div class="modal__card">
+      <button type="button" class="modal__close" id="closeRulesBtn" aria-label="Закрыть">✕</button>
+      <h2 class="modal__title" id="rulesTitle">Как играть?</h2>
+      <p class="modal__lead">Перевоплотись и объясни слово за 60 секунд!</p>
+
+      <ol class="steps">
+        <li class="step step--yellow">
+          <span class="step__num">1</span>
+          <span class="step__text"><strong>Вытяни слово</strong> из колоды</span>
+        </li>
+        <li class="step step--orange">
+          <span class="step__num">2</span>
+          <span class="step__text"><strong>Примерь маску</strong> — она диктует правила</span>
+        </li>
+        <li class="step step--cyan">
+          <span class="step__num">3</span>
+          <span class="step__text"><strong>Объясни за минуту</strong>, пока тикает таймер</span>
+        </li>
+      </ol>
+
+      <div class="modal__banner">МЕНЯЙ МАСКИ. СМЕШИ ДРУЗЕЙ. УГАДЫВАЙ!</div>
+      <p class="modal__tip">Подсказка: на компьютере можно нажимать <kbd>Пробел</kbd> для старта и <kbd>R</kbd> для сброса.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
