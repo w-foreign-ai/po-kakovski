@@ -141,8 +141,9 @@ body {
 }
 
 .icon-btn__symbol {
-  font-family: 'Russo One', sans-serif;
-  font-size: 30px;
+  font-family: 'DynaPuff', 'Rubik', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
   line-height: 1;
 }
 
