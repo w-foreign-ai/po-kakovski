@@ -215,7 +215,7 @@ body {
   top: 0;
   width: min(82vw, 44dvh, 420px);
   aspect-ratio: 1 / 1;
-  border-radius: 20%;
+  border-radius: 50%;
   box-shadow: 0 24px 44px rgba(0, 20, 56, 0.48);
   pointer-events: none;
   z-index: 0;
@@ -227,10 +227,10 @@ body {
   width: min(82vw, 44dvh, 420px);
   aspect-ratio: 1 / 1;
   padding: 0;
-  border-radius: 20%;
+  border-radius: 50%;
   border: 7px solid var(--ink);
-  /* Корпус кнопки задаёт верхнюю фаску и нижнюю 3D-грань (всегда оранжевая) */
-  background: linear-gradient(180deg, #FFE08A 0%, #D95700 35%, #AC3A00 100%);
+  /* Корпус кнопки задаёт верхнюю фаску и нижнюю 3D-грань (в покое — жёлтая) */
+  background: linear-gradient(180deg, #FFF5B3 0%, #D19800 35%, #A67500 100%);
   box-shadow:
     0 5px 0 var(--ink),
     0 11px 0 var(--ink),
@@ -252,11 +252,11 @@ body {
 .timer__face {
   position: absolute;
   top: 2%;
-  left: 2.2%;
-  right: 2.2%;
-  bottom: 4.2%;
-  border-radius: 17.5%;
-  background: linear-gradient(180deg, #FFB62E 0%, #FF7E1A 55%, #E85900 100%);
+  left: 2.4%;
+  right: 2.4%;
+  bottom: 4.8%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFE866 0%, #FFD014 55%, #E8AE00 100%);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
   display: flex;
   align-items: center;
@@ -266,17 +266,19 @@ body {
 }
 
 .timer:active .timer__face {
-  bottom: 2.4%;
+  bottom: 2.6%;
 }
 
 .timer__shine {
   position: absolute;
-  top: 9%;
-  left: 19%;
-  right: 19%;
-  height: 16%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  inset: 8.5%;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.14) 24%,
+    rgba(255, 255, 255, 0) 44%
+  );
   pointer-events: none;
 }
 
@@ -323,6 +325,15 @@ body {
 
 .timer__num.is-pop {
   transform: scale(1.08);
+}
+
+/* Состояние: таймер запущен — оранжевая кнопка */
+.timer.is-running {
+  background: linear-gradient(180deg, #FFE08A 0%, #D95700 35%, #AC3A00 100%);
+}
+
+.timer.is-running .timer__face {
+  background: linear-gradient(180deg, #FFB62E 0%, #FF7E1A 55%, #E85900 100%);
 }
 
 /* Состояние: последние 10 секунд — красная кнопка */
@@ -385,12 +396,12 @@ body {
   color: var(--ink);
 }
 
-/* Панель магазинов — сразу под кнопкой сброса */
+/* Панель магазинов — сразу под кнопкой сброса, раскрывается без сдвига элементов выше */
 .shopwrap {
   width: 100%;
   max-width: 728px;
   margin-top: 4px;
-  padding: 0 4px max(12px, env(safe-area-inset-bottom));
+  padding: 0 4px 110px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -423,27 +434,28 @@ body {
 .more__arrow {
   display: inline-block;
   font-size: 16px;
-  animation: bounce 1.5s ease-in-out infinite;
   transition: transform 0.25s ease;
 }
 
 .shopwrap.is-open .more__arrow {
-  animation: none;
   transform: rotate(180deg);
 }
 
 .shops {
-  width: 100%;
-  max-height: 0;
+  position: absolute;
+  top: 66px;
+  left: 0;
+  right: 0;
   opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 .shopwrap.is-open .shops {
-  max-height: 170px;
   opacity: 1;
-  margin-top: 14px;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .shops__inner {
@@ -537,14 +549,14 @@ body {
   right: 16px;
   width: 48px;
   height: 48px;
-  border-radius: 16px;
-  border: 4px solid var(--ink);
+  border-radius: 50%;
+  border: 3.5px solid #D9A400;
   background: var(--yellow);
   color: var(--ink);
   font-weight: 900;
   font-size: 22px;
   cursor: pointer;
-  box-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 4px 0 #D9A400;
 }
 
 .modal__title {
@@ -567,24 +579,37 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 14px;
 }
 
 .step {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 13px 16px;
-  border-radius: 20px;
-  border: 4px solid var(--ink);
-  box-shadow: 0 5px 0 var(--ink);
+  gap: 14px;
+  padding: 12px 22px 12px 14px;
+  border-radius: 999px;
+  border: 3.5px solid transparent;
   font-size: 18px;
   font-weight: 600;
 }
 
-.step--yellow { background: #FFF2A6; }
-.step--orange { background: #FFD1A3; }
-.step--cyan { background: #BCEFFF; }
+.step--yellow {
+  background: #FFE042;
+  border-color: #D9A400;
+  box-shadow: 0 5px 0 #D9A400;
+}
+
+.step--orange {
+  background: #FF9A3C;
+  border-color: #D66700;
+  box-shadow: 0 5px 0 #D66700;
+}
+
+.step--cyan {
+  background: #5CD9FF;
+  border-color: #0099CC;
+  box-shadow: 0 5px 0 #0099CC;
+}
 
 .step__num {
   width: 38px;
@@ -592,7 +617,7 @@ body {
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--white);
-  border: 3px solid var(--ink);
+  border: 3px solid currentColor;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -600,21 +625,26 @@ body {
   font-size: 20px;
 }
 
+.step--yellow .step__num { border-color: #D9A400; }
+.step--orange .step__num { border-color: #D66700; }
+.step--cyan .step__num { border-color: #0099CC; }
+
 .modal__banner {
   background: var(--yellow);
-  border: 4px solid var(--ink);
-  border-radius: 18px;
-  padding: 11px 14px;
+  border: 3.5px solid #D9A400;
+  border-radius: 999px;
+  padding: 11px 16px;
   text-align: center;
   font-family: 'Russo One', sans-serif;
   font-size: 16px;
   color: var(--red-dark);
-  box-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 4px 0 #D9A400;
 }
 
 .modal__tip {
-  margin: 14px 0 0;
+  margin: 22px 0 0;
   font-size: 15px;
+  line-height: 1.55;
   color: #546E94;
   text-align: center;
 }
@@ -638,11 +668,6 @@ body {
 @keyframes twinkle {
   0%, 100% { opacity: 0.2; transform: scale(0.9); }
   50% { opacity: 0.55; transform: scale(1.2); }
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
 }
 
 @keyframes shake {
