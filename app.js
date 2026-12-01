@@ -10,11 +10,6 @@
   const shopwrap = document.getElementById('shopwrap');
   const moreBtn = document.getElementById('moreBtn');
 
-  const rulesBtn = document.getElementById('rulesBtn');
-  const rulesModal = document.getElementById('rulesModal');
-  const rulesBackdrop = document.getElementById('rulesBackdrop');
-  const closeRulesBtn = document.getElementById('closeRulesBtn');
-
   // Длина периметра SVG-прямоугольника для плавного прогресс-бара
   const ringLength = progressRect.getTotalLength();
   progressRect.style.strokeDasharray = `${ringLength}`;
@@ -75,12 +70,9 @@
     playTone(783.99, 0.14, 'triangle', 0.26, 0.07);
   }
 
-  function playTickSound(isUrgent) {
-    if (isUrgent) {
-      playTone(880, 0.08, 'square', 0.18, 0);
-    } else {
-      playTone(520, 0.05, 'triangle', 0.14, 0);
-    }
+  // Сигнал тика только на последних 10 секундах
+  function playTickSound() {
+    playTone(880, 0.08, 'square', 0.18, 0);
   }
 
   function playFinishSound() {
@@ -180,7 +172,9 @@
         return;
       }
 
-      playTickSound(remaining <= 10);
+      if (remaining <= 10) {
+        playTickSound();
+      }
       render();
     }, 1000);
   }
@@ -218,28 +212,8 @@
     moreBtn.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Модальное окно правил
-  function openRules() {
-    rulesModal.hidden = false;
-  }
-
-  function closeRules() {
-    rulesModal.hidden = true;
-  }
-
-  rulesBtn.addEventListener('click', openRules);
-  closeRulesBtn.addEventListener('click', closeRules);
-  rulesBackdrop.addEventListener('click', closeRules);
-
   // Горячие клавиши для десктопа
   document.addEventListener('keydown', (event) => {
-    if (!rulesModal.hidden) {
-      if (event.key === 'Escape') {
-        closeRules();
-      }
-      return;
-    }
-
     if (event.code === 'Space') {
       event.preventDefault();
       handleMainAction();

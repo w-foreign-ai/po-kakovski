@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -7,9 +7,6 @@
   <title>ПО-КАКОВСКИ?! — таймер для игры</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&family=Rubik:wght@600;700;800;900&family=Russo+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,10 +23,6 @@
 
   <!-- Верхняя панель инструментов -->
   <header class="topbar">
-    <button type="button" class="icon-btn" id="rulesBtn" aria-label="Как играть" title="Как играть">
-      <span class="icon-btn__symbol">?</span>
-    </button>
-
     <button type="button" class="icon-btn" id="soundBtn" aria-label="Включить или выключить звук" aria-pressed="true" title="Звук">
       <svg class="icon-btn__svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
@@ -81,38 +74,9 @@
           <a class="shop shop--ozon" href="https://www.ozon.ru/seller/marchan/" target="_blank" rel="noopener noreferrer">OZON</a>
           <a class="shop shop--ym" href="https://market.yandex.ru/business--marchan/36259570?clid=703&generalContext=t%3DshopInShop%3Bi%3D1%3Bbi%3D36259570%3B&rs=eJwzEv7EKMDBKLDwEKsEg0bPUVaNjUdZATqrBgM%2C&searchContext=sins_ctx" target="_blank" rel="noopener noreferrer">ЯМ</a>
         </div>
-        <div class="socials">@mar4angames • МАРЧАН</div>
       </div>
     </footer>
   </main>
-
-  <!-- Модальное окно с краткими правилами с коробки -->
-  <div class="modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
-    <div class="modal__backdrop" id="rulesBackdrop"></div>
-    <div class="modal__card">
-      <button type="button" class="modal__close" id="closeRulesBtn" aria-label="Закрыть">✕</button>
-      <h2 class="modal__title" id="rulesTitle">Как играть?</h2>
-      <p class="modal__lead">Перевоплотись и объясни 5 слов за 60 секунд!</p>
-
-      <ol class="steps">
-        <li class="step step--yellow">
-          <span class="step__num">1</span>
-          <span class="step__text"><strong>Вытяни белую карту слов</strong> из колоды</span>
-        </li>
-        <li class="step step--orange">
-          <span class="step__num">2</span>
-          <span class="step__text"><strong>Примерь маску</strong> — она диктует правила и баллы</span>
-        </li>
-        <li class="step step--cyan">
-          <span class="step__num">3</span>
-          <span class="step__text"><strong>Объясни за минуту</strong> в роли, без однокоренных слов</span>
-        </li>
-      </ol>
-
-      <div class="modal__banner">МЕНЯЙ МАСКИ. СМЕШИ ДРУЗЕЙ. УГАДЫВАЙ!</div>
-      <p class="modal__tip">Подсказка: на компьютере — <kbd>Пробел</kbd> для старта<br>и <kbd>R</kbd> для сброса.</p>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>
